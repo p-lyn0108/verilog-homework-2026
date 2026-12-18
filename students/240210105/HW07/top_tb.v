@@ -1,14 +1,13 @@
 module tb;
-wire clk;
-wire led1, led2;
+    wire led_fast, led_slow;
+    led_blink u_led(
+        .led_fast(led_fast),
+        .led_slow(led_slow)
+    );
 
-clk_gen u_clk (.clk(clk));
-led_blink u_led (.clk(clk), .led1(led1), .led2(led2));
-
-initial begin
-    $dumpfile("wave.vcd");
-    $dumpvars;
-    #500 $finish;
-end
-
+    initial begin
+        $dumpfile("wave.vcd");
+        $dumpvars;
+        #1000 $finish;
+    end
 endmodule
