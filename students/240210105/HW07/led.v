@@ -1,12 +1,12 @@
-module led_blink(
-    output reg led_fast,
-    output reg led_slow
-);
+module led_blink(clk,led_fast,led_slow);
+    input clk;
+    output reg led_fast;
+    output reg led_slow;
     reg [3:0] cnt_fast;
     reg [5:0] cnt_slow;
     wire clk;
 
-    clk_gen u_clk(.clk(clk));
+    clk_gen u_clk(clk);
 
     initial begin
         cnt_fast  = 4'd0;
